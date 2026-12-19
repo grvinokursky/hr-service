@@ -25,7 +25,7 @@ public final class Main {
         ApiServer server;
         try {
             db.initialize(reset);
-            server = new ApiServer(port, httpThreads, httpQueueSize);
+            server = new ApiServer(db, port, httpThreads, httpQueueSize);
         } catch (Exception | Error failure) {
             db.close();
             throw failure;
